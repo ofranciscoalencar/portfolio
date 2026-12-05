@@ -13,7 +13,7 @@ html,body{margin:0;background:#040811;overflow:hidden}canvas{display:block}
 // - each dot is a person, in the brand colours mixed (no colour alone);
 // - the vote is shown by FORM, never by colour (sim = filled dot,
 //   não = ring), so no side of a dispute gets a colour;
-// - the five-colour band (faixa_cinco) and the prototype wordmark
+// - the five-colour band (faixa_cinco) over the bottom half and the prototype wordmark
 //   (Archivo 900, width 125%); the final logo waits on the trademark review.
 // No number and no real issue on screen. Pure function of t, seamless loop.
 const W = 1920, H = 1080, FPS = 30, DUR = 24;
@@ -27,7 +27,7 @@ const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return
 // People: jittered grid over the whole frame (a little past the edges).
 const PEOPLE = [];
 {
-  const COLS = 52, ROWS = 30, gx = (W + 80) / COLS, gy = (H + 80) / ROWS;
+  const COLS = 52, ROWS = 15, gx = (W + 80) / COLS, gy = (H * 0.5 + 40) / ROWS;
   const palette = [T.azul, T.amarelo, T.verde, T.vermelho, T.azul, T.amarelo, T.verde, T.vermelho, T.papel];
   let i = 0;
   for (let r = 0; r < ROWS; r++) for (let k = 0; k < COLS; k++, i++) {
@@ -48,12 +48,21 @@ window.renderAt = async (t) => {
   c.setTransform(1, 0, 0, 1, 0, 0);
   c.fillStyle = T.tinta; c.fillRect(0, 0, W, H);
 
+  // Five-colour band, bottom half of the screen. Widths breathe, the order
+  // never changes, no colour alone.
+  const BAND = H * 0.5;
+  const order = [T.azul, T.amarelo, T.verde, T.papel, T.vermelho];
+  const wts = order.map((_, i) => 1 + 0.45 * Math.sin(ph + i * 1.3));
+  const sum = wts.reduce((a, b) => a + b, 0);
+  { let x = 0; order.forEach((col, i) => { const w = W * wts[i] / sum; c.fillStyle = col; c.fillRect(x, BAND, w + 1, H - BAND); x += w; }); }
+
   // Large slow currents move the crowd (periodic in DUR).
   const cur = (x, y) => [
     22 * Math.sin(ph + y / 260) + 14 * Math.sin(2 * ph + x / 410),
     16 * Math.cos(ph + x / 300) + 10 * Math.sin(2 * ph - y / 350),
   ];
 
+  c.save(); c.beginPath(); c.rect(0, 0, W, BAND - 18); c.clip();   // dots above, bars below, never mixed
   for (const q of PEOPLE) {
     const [cx, cy] = cur(q.x, q.y);
     const x = q.x + cx + q.ax * Math.sin(q.fx * ph + q.px);
@@ -64,31 +73,22 @@ window.renderAt = async (t) => {
     const sim = v > 0;
     const flip = 1 - Math.min(1, Math.abs(v) * 2.5);         // 1 at the moment of voting
     const r = q.rad * (1 + 0.9 * flip);
-    // keep the wordmark area quiet
-    const dx = (x - W * 0.66) / 520, dy = (y - H * 0.885) / 120;
-    const calm = Math.min(1, Math.max(0.15, Math.hypot(dx, dy) - 0.25));
+    const col = q.col, calm = 1;
     c.globalAlpha = Math.min(1, 0.42 + 0.58 * flip + 0.12 * Math.abs(v)) * calm;
     if (sim) {
-      c.fillStyle = q.col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+      c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
     } else {
-      c.strokeStyle = q.col; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r - 0.8, 0, TAU); c.stroke();
+      c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r - 0.8, 0, TAU); c.stroke();
     }
   }
+  c.restore();
   c.globalAlpha = 1;
 
-  // Wordmark, as set in the prototype, under the page's detail panel.
-  c.fillStyle = T.papel; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  // Wordmark, as set in the prototype, centred on the band, in tinta.
+  c.fillStyle = T.tinta; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
   c.font = "900 112px Archivo"; c.fontStretch = 'ultra-expanded'; c.letterSpacing = '1px';
-  c.fillText('VOTEX', W * 0.66, H * 0.91);
+  c.textBaseline = 'middle'; c.fillText('VOTEX', W / 2, H * 0.75);
   c.letterSpacing = '0px';
-
-  // Five-colour band along the bottom edge, full width. Widths breathe,
-  // the order never changes.
-  const order = [T.azul, T.amarelo, T.verde, T.papel, T.vermelho];
-  const wts = order.map((_, i) => 1 + 0.45 * Math.sin(ph + i * 1.3));
-  const sum = wts.reduce((a, b) => a + b, 0);
-  let x = 0;
-  order.forEach((col, i) => { const w = W * wts[i] / sum; c.fillStyle = col; c.fillRect(x, H - 14, w, 14); x += w; });
 };
 
 await document.fonts.load("900 112px Archivo");
