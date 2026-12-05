@@ -11,20 +11,21 @@ import type { IntellectualProperty } from "./entertainment";
 
 export const aiProjects: IntellectualProperty[] = [
   {
-    slug: "interoception",
-    title: "Interoception",
-    format: "Mobile App. iOS · Android.",
-    genre: "Mental Health · AI-Native Product",
+    slug: "prisma",
+    title: "Prisma",
+    format: "Web App. PWA.",
+    genre: "Adtech · Pitch Intelligence · AI-Native Product",
+    // No client, agency, pilot or employer named. No public link: the app
+    // sits behind access control.
     logline: {
-      en: "An AI-native mental health app that teaches people to read their own body signals before stress takes the wheel. Daily check-ins, guided practices, and a model that learns the user's nervous system over time.",
-      pt: "Um app de saúde mental AI-native que ensina pessoas a ler os próprios sinais do corpo antes do estresse assumir o volante. Check-ins diários, práticas guiadas e um modelo que aprende o sistema nervoso do usuário ao longo do tempo.",
+      en: "An AI-first platform for agency pitches and campaign creation. Prisma gathers the brief, the research and the data in one place, turns them into findings a strategist can defend, and lets the client ask questions live. Every claim carries a verifiable source: with no data, it says so. The AI works backstage; everything the client sees passes a named human approval.",
+      pt: "Uma plataforma AI-first para pitch de agência e criação de campanha. O Prisma reúne o briefing, as pesquisas e os dados num só lugar, transforma tudo em conhecimento que o estrategista consegue defender e deixa o cliente perguntar ao vivo. Toda afirmação tem fonte verificável: sem dado, ele diz que não tem. A IA trabalha nos bastidores; tudo o que o cliente vê passa por uma aprovação humana com nome.",
     },
     year: "2026",
-    status: "in development",
+    status: "online",
     confidentiality: "request-gated",
-    videoPath: "/videos/ai/interoception.mp4",
-    // Calm cyan — close to the digital-health palette
-    tint: { r: 30, g: 180, b: 220 },
+    // No footage of the product yet: violet tint.
+    tint: { r: 140, g: 80, b: 220 },
   },
   {
     slug: "compliance-zero",
@@ -53,22 +54,6 @@ export const aiProjects: IntellectualProperty[] = [
     },
   },
   {
-    slug: "prompt-sao-paulo-fc",
-    title: "Prompt São Paulo FC",
-    format: "TBD",
-    genre: "Sports · Brand · AI-Native Workflow",
-    logline: {
-      en: "Coming soon.",
-      pt: "Em breve.",
-    },
-    year: "2026",
-    status: "plan mode",
-    confidentiality: "request-gated",
-    videoPath: "/videos/ai/prompt-sao-paulo-fc.mp4",
-    // São Paulo FC red
-    tint: { r: 220, g: 60, b: 40 },
-  },
-  {
     slug: "koma-ip-platform",
     title: "KOMA IP Platform",
     format: "Web App. Open-Source Engine.",
@@ -94,6 +79,56 @@ export const aiProjects: IntellectualProperty[] = [
       label: { en: "VIEW ON GITHUB", pt: "VER NO GITHUB" },
       href: "https://github.com/ofranciscoalencar/koma-ip-scouting",
     },
+  },
+  {
+    slug: "arq",
+    title: "ARQ",
+    format: "Mobile Web App. WhatsApp-first.",
+    genre: "Sport · Civic Participation · AI-Native Product",
+    // Formerly "Prompt São Paulo FC"; the project folder is still "Bonde".
+    logline: {
+      en: "The game of running the club for real. São Paulo FC fans decide one question a day and take on a weekly mission tied to the club's actual planning, from next season's squad to the budget. An AI cell reads club documents and the public debate to draft the questions; a person approves every one, and every number comes from a primary source.",
+      pt: "O jogo de gerenciar o clube de verdade. A torcida do São Paulo FC decide uma pergunta por dia e encara uma missão por semana ligada ao planejamento real do clube, do elenco da próxima temporada ao orçamento. Uma célula de IA lê documentos do clube e o debate público para rascunhar as perguntas; uma pessoa aprova cada uma, e todo número vem de fonte primária.",
+    },
+    year: "2026",
+    status: "in development",
+    confidentiality: "request-gated",
+    videoPath: "/videos/ai/prompt-sao-paulo-fc.mp4",
+    // São Paulo FC red
+    tint: { r: 220, g: 60, b: 40 },
+  },
+  {
+    slug: "votex",
+    title: "VoteX",
+    format: "Web App. Prototype.",
+    genre: "Civic Tech · Democracy · AI-Native Product",
+    logline: {
+      en: "A popular thermometer of the issues that matter most to ordinary people, set against what Congress actually voted. You answer the same question lawmakers voted on and see both scoreboards side by side. AI maps the issues and follows them through public documents; it never recommends a vote, a candidate or a party, and a person reviews everything before it goes out.",
+      pt: "Um termômetro popular das pautas que mais importam para o cidadão comum, lado a lado com o que o Congresso votou de fato. Você responde à mesma pergunta que os parlamentares votaram e vê os dois placares. A IA mapeia as pautas e acompanha cada uma por documentos públicos; nunca recomenda voto, candidato ou partido, e uma pessoa revisa tudo antes de publicar.",
+    },
+    year: "2026",
+    status: "in development",
+    confidentiality: "request-gated",
+    // Cool civic blue
+    tint: { r: 40, g: 110, b: 200 },
+  },
+  {
+    slug: "stand",
+    title: "Stand",
+    format: "Mobile App. Prototype.",
+    genre: "Mental Health · AI-Native Product",
+    // Formerly "Interoception". Copy follows the project's own voice rules:
+    // no clinical or nervous-system claims.
+    logline: {
+      en: "A daily practice for young men: name precisely what they feel, be witnessed by the people they choose, and reach the right help when they need it. The third thing between the therapy they don't look for yet and the influencers selling the wrong answer. Launching in 2027.",
+      pt: "Uma prática diária para homens jovens: nomear com precisão o que sentem, ser testemunhados por quem escolhem e chegar à ajuda certa quando precisarem. A terceira coisa entre a terapia que eles ainda não procuram e os influenciadores que vendem a resposta errada. Lançamento em 2027.",
+    },
+    year: "2026",
+    status: "in development",
+    confidentiality: "request-gated",
+    videoPath: "/videos/ai/interoception.mp4",
+    // Calm cyan
+    tint: { r: 30, g: 180, b: 220 },
   },
 ];
 

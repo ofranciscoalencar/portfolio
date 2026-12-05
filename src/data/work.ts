@@ -1,6 +1,6 @@
 /**
  * work.ts — Source of truth for all films × brands.
- * Current state: 17 released films + 2 coming soon, across 9 brands.
+ * Current state: 17 released films + 2 coming soon, across 10 brands.
  *
  * History: Netflix + CazéTV + Nubank added as brands 2026-04-23;
  * PLAYTAGS, THESCIENCEBOX and Google Photos + Android removed.
@@ -53,6 +53,7 @@ export type BrandSlug =
   | 'netflix'
   | 'cazetv'
   | 'nubank'
+  | 'meta'
 
 export type Brand = {
   slug: BrandSlug
@@ -63,11 +64,31 @@ export type Brand = {
   }
   filmCount: number
   order: number
+  // Shown in place of the film list when a brand has nothing public yet
+  // (the current role at Meta). Replaces the generic "films coming soon".
+  note?: {
+    en: string
+    pt: string
+  }
 }
 
 // ─── BRANDS (display order) ──────────────────────────────
 
 export const brands: Brand[] = [
+  {
+    slug: 'meta',
+    name: 'Meta',
+    tagline: {
+      en: 'Creative Director at Meta Creative X, focusing on international markets.',
+      pt: 'Diretor de Criação na Meta Creative X, com foco em mercados internacionais.',
+    },
+    filmCount: 0,
+    order: 1,
+    note: {
+      en: 'Current role. Work from it appears here once it’s public.',
+      pt: 'Cargo atual. Os trabalhos entram aqui quando forem públicos.',
+    },
+  },
   {
     slug: 'google',
     name: 'Google',
@@ -76,7 +97,7 @@ export const brands: Brand[] = [
       pt: 'De moonshots a buscas. Moldando como o Brasil conecta, joga e descobre.',
     },
     filmCount: 7,
-    order: 1,
+    order: 2,
   },
   {
     slug: 'youtube',
@@ -86,7 +107,7 @@ export const brands: Brand[] = [
       pt: 'Orgulho, talento, beleza. Cada campanha um novo formato para a plataforma.',
     },
     filmCount: 3,
-    order: 2,
+    order: 3,
   },
   {
     slug: 'cazetv',
@@ -96,7 +117,7 @@ export const brands: Brand[] = [
       pt: 'Liderança criativa da operação de conteúdo para a Copa do Mundo FIFA 2026 na Livemode.',
     },
     filmCount: 1,
-    order: 4,
+    order: 5,
   },
   {
     slug: 'netflix',
@@ -106,7 +127,7 @@ export const brands: Brand[] = [
       pt: 'Estratégia criativa para lançamentos na América Latina. Stranger Things, Wednesday, Senna.',
     },
     filmCount: 1,
-    order: 6,
+    order: 7,
   },
   {
     slug: 'tiktok',
@@ -116,7 +137,7 @@ export const brands: Brand[] = [
       pt: 'Amplificando vozes negras durante o mês mais importante de consciência cultural do Brasil.',
     },
     filmCount: 1,
-    order: 5,
+    order: 6,
   },
   {
     slug: 'nubank',
@@ -126,7 +147,7 @@ export const brands: Brand[] = [
       pt: 'Naming, narrativa e estratégia de marca do Croma, criados do zero com a KOTO NYC.',
     },
     filmCount: 1,
-    order: 3,
+    order: 4,
   },
   {
     slug: 'waze',
@@ -136,7 +157,7 @@ export const brands: Brand[] = [
       pt: 'Fazendo um app global de navegação soar como se tivesse nascido no Brasil.',
     },
     filmCount: 1,
-    order: 7,
+    order: 8,
   },
   {
     slug: 'mercado-livre',
@@ -146,7 +167,7 @@ export const brands: Brand[] = [
       pt: 'Quando o campinho não tem rede, a marca entrega, literalmente.',
     },
     filmCount: 1,
-    order: 8,
+    order: 9,
   },
   {
     slug: 'motorola',
@@ -156,7 +177,7 @@ export const brands: Brand[] = [
       pt: '30 segundos, 15,5 milhões de visualizações. O anúncio de tech mais assistido do Brasil naquele ano.',
     },
     filmCount: 1,
-    order: 9,
+    order: 10,
   },
 ]
 

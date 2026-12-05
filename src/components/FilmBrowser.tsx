@@ -89,8 +89,11 @@ export function FilmBrowser({ brand, films, lang, labels }: Props) {
         {/* Left: brand H1 + film list */}
         <div className="flex flex-col justify-end">
           <div className="font-mono text-[11px] tracking-[0.08em] text-foreground/60 mb-3">
-            {lang === "pt" ? "TRABALHOS" : "WORK"} ·{" "}
-            {releasedCount === 1
+            {lang === "pt" ? "TRABALHOS" : "WORK"}
+            {releasedCount === 0 ? null : " · "}
+            {releasedCount === 0
+              ? null
+              : releasedCount === 1
               ? lang === "pt"
                 ? "1 FILME"
                 : "1 FILM"

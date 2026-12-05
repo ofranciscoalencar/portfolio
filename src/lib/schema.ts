@@ -15,8 +15,9 @@ export function personJsonLd() {
     name: "Francisco Alencar",
     alternateName: "Champs Alencar",
     jobTitle: "Creative Director, Screenwriter, Strategist",
+    worksFor: { "@type": "Organization", name: "Meta" },
     description:
-      "Brazilian Creative Director with 18+ years leading creative for Google, YouTube, Netflix, CazéTV, Motorola, Mercado Livre, and Nubank. 20+ films, 100M+ views. AI-native practice built on Claude and a custom tool stack. Based in São Paulo, working globally.",
+      "Brazilian Creative Director at Meta Creative X, focusing on international markets. 18+ years leading creative for Google, YouTube, Netflix, CazéTV, Motorola, Mercado Livre, and Nubank. 20+ films, 100M+ views. Based in São Paulo, working globally.",
     url: SITE_URL,
     image: `${SITE_URL}${PORTRAIT_SRC}`,
     email: `mailto:${EMAIL}`,

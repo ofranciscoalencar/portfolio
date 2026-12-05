@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s · Francisco Alencar",
   },
   description:
-    "Creative Director, Screenwriter, Strategist. 20+ films, 100M+ views for Google, YouTube, TikTok, Waze, Motorola, Mercado Livre, Netflix, CazéTV, and Nubank. AI-native practice built on Claude. Based in São Paulo, working globally.",
+    "Creative Director at Meta Creative X, screenwriter and strategist. 20+ films, 100M+ views for Google, YouTube, TikTok, Waze, Motorola, Mercado Livre, Netflix, CazéTV, and Nubank. Based in São Paulo, working globally.",
   keywords: [
     "Francisco Alencar",
     "Champs Alencar",

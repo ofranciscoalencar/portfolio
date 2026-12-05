@@ -13,7 +13,7 @@ export type MeetCopy = {
 const dict: Record<Lang, MeetCopy> = {
   en: {
     headline: "LET'S CREATE SOMETHING GREAT.",
-    location: "SÃO PAULO, AVAILABLE GLOBALLY",
+    location: "SÃO PAULO, WORKING GLOBALLY",
     bookHeading: "Book a conversation",
     bookDesc: "Schedule 30 minutes to talk about your next project.",
     bookCta: "BOOK A CALL",
@@ -22,7 +22,7 @@ const dict: Record<Lang, MeetCopy> = {
   },
   pt: {
     headline: "VAMOS CRIAR ALGO GRANDE.",
-    location: "SÃO PAULO, DISPONÍVEL GLOBALMENTE",
+    location: "SÃO PAULO, TRABALHANDO GLOBALMENTE",
     bookHeading: "Agende uma conversa",
     bookDesc: "30 minutos para falar sobre seu próximo projeto.",
     bookCta: "AGENDAR CONVERSA",

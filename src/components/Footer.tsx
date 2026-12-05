@@ -3,12 +3,12 @@ import { EMAIL, INSTAGRAM_URL, LINKEDIN_URL } from "@/lib/contact";
 
 const copy = {
   en: {
-    role: "Branded Entertainment Creative",
-    location: "São Paulo, Available Globally",
+    role: "Creative Director at Meta Creative X",
+    location: "São Paulo, Working Globally",
   },
   pt: {
-    role: "Branded Entertainment Creative",
-    location: "São Paulo, Disponível Globalmente",
+    role: "Diretor de Criação na Meta Creative X",
+    location: "São Paulo, Trabalhando Globalmente",
   },
 } as const;
 

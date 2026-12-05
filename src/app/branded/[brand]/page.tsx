@@ -80,7 +80,7 @@ export default async function BrandDetailPage(
         brand={brand}
         films={filmsInBrand}
         lang={lang}
-        labels={t}
+        labels={brand.note ? { ...t, empty: brand.note[lang] } : t}
       />
     </PageShell>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import {
+  siMeta,
   siGoogle,
   siYoutube,
   siTiktok,
@@ -15,12 +16,14 @@ type LogoEntry =
   | { name: string; kind: "icon"; path: string }
   | { name: string; kind: "image"; src: string; imgStyle?: CSSProperties };
 
-// 8 brand logos, locked order per user spec 2026-04-29:
-// Google · YouTube · TikTok · Netflix · Nubank · CazéTV · Waze · Motorola.
+// 9 brand logos. Order per user spec 2026-04-29, with Meta (current role)
+// added first on 2026-12-05:
+// Meta · Google · YouTube · TikTok · Netflix · Nubank · CazéTV · Waze · Motorola.
 // Mercado Livre intentionally out of the cycle until we have a clean
 // monochrome SVG/PNG. CazéTV ships as a white-on-transparent PNG since
 // simple-icons doesn't carry it.
 const logos: LogoEntry[] = [
+  { name: siMeta.title, kind: "icon", path: siMeta.path },
   { name: siGoogle.title, kind: "icon", path: siGoogle.path },
   { name: siYoutube.title, kind: "icon", path: siYoutube.path },
   { name: siTiktok.title, kind: "icon", path: siTiktok.path },
