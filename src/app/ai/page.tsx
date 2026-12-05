@@ -34,7 +34,7 @@ const aiCopy: Record<Lang, EntertainmentCopy> = {
       "Full write-up, decision log, and tool stack available on request. Operators, founders, and creative leads welcome.",
     gatedDescriptionNda:
       "Currently shared under NDA. Full case study available to vetted parties on request.",
-    gatedCtaLabel: "REQUEST FULL CASE",
+    gatedCtaLabel: "ACCESS",
     emptyState: "Select a project to read more.",
   },
   pt: {
@@ -53,7 +53,7 @@ const aiCopy: Record<Lang, EntertainmentCopy> = {
       "Documentação completa, log de decisões e stack de ferramentas disponíveis sob solicitação. Operadores, fundadores e líderes criativos bem-vindos.",
     gatedDescriptionNda:
       "Atualmente compartilhado sob NDA. Case completo disponível para partes verificadas sob solicitação.",
-    gatedCtaLabel: "SOLICITAR CASE COMPLETO",
+    gatedCtaLabel: "ACESSAR",
     emptyState: "Selecione um projeto para ler mais.",
   },
 };

@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Archivo';src:url(fonts/Archivo-var.woff2) format('woff2');font-weight:400 900;font-stretch:62% 125%}
+html,body{margin:0;background:#040811;overflow:hidden}canvas{display:block}
+</style>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// VoteX background for the portfolio /ai page. Built only from the VoteX
+// visual system v0.1 (~/Projects/vote-at/design/tokens.json): dark theme
+// (fundo tinta, texto papel), the plenário (sim = filled dot, não = ring,
+// ausente = small neutral dot), the five-colour band (faixa_cinco) and the
+// wordmark as set in the prototype (Archivo 900, width 125%). The final
+// logo does not exist yet (waiting on the trademark review), so the
+// wordmark is the prototype's. Seats are not ordered by party, and no
+// number appears: nothing here claims a real vote.
+const W = 1920, H = 1080, FPS = 30, DUR = 12;
+window.DEMO = { width: W, height: H, fps: FPS, duration: DUR };
+const c = document.getElementById('c').getContext('2d');
+const TAU = Math.PI * 2;
+const T = { azul: '#1D5CCC', amarelo: '#FFCA00', verde: '#00A566', vermelho: '#E72844',
+            papel: '#F8F2E9', tinta: '#040811', n800: '#292E36', n600: '#575A5E', n300: '#A4A3A1' };
+
+// Hemicycle with 513 seats (the Câmara dos Deputados), rows by radius.
+const SEATS = 513, ROWS = 12, CX = W * 0.66, CY = H * 0.915, R0 = 360, R1 = 700;
+const seats = [];
+{
+  const radii = Array.from({ length: ROWS }, (_, i) => R0 + (R1 - R0) * i / (ROWS - 1));
+  const total = radii.reduce((s, r) => s + r, 0);
+  let left = SEATS;
+  radii.forEach((r, i) => {
+    const n = i === ROWS - 1 ? left : Math.round(SEATS * r / total); left -= n;
+    for (let k = 0; k < n; k++) {
+      const a = Math.PI * (1 - (k + 0.5) / n);           // left → right over the arc
+      seats.push({ x: CX + r * Math.cos(a), y: CY - r * Math.sin(a), a, r });
+    }
+  });
+}
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+
+window.renderAt = async (t) => {
+  const p = t / DUR;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.fillStyle = T.tinta; c.fillRect(0, 0, W, H);
+
+  // Seats: a wave of votes sweeps the arc twice per loop. Each seat flips
+  // between sim (filled) and não (ring); a few are absent all the time.
+  seats.forEach((s, i) => {
+    const h = hash(i + 1);
+    const absent = h < 0.035;
+    const wave = Math.sin(TAU * (2 * p) - s.a * 2.2 + (s.r / R1) * 1.4 + h * 1.6);
+    const sim = wave > 0;
+    const edge = Math.min(1, Math.abs(wave) * 3);        // fades through the flip
+    const rad = 6.2;
+    c.globalAlpha = absent ? 1 : 0.14 + 0.30 * edge;
+    if (absent) {
+      c.fillStyle = T.n800; c.beginPath(); c.arc(s.x, s.y, rad * 0.55, 0, TAU); c.fill();
+    } else if (sim) {
+      c.fillStyle = T.papel; c.beginPath(); c.arc(s.x, s.y, rad, 0, TAU); c.fill();
+    } else {
+      c.strokeStyle = T.papel; c.lineWidth = 1.9; c.beginPath(); c.arc(s.x, s.y, rad - 1, 0, TAU); c.stroke();
+    }
+  });
+  c.globalAlpha = 1;
+
+  // Wordmark in the well of the arc, as set in the prototype.
+  c.globalAlpha = 0.92; c.fillStyle = T.papel; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.font = "900 112px Archivo"; c.fontStretch = 'ultra-expanded';
+  c.letterSpacing = '1px';
+  c.fillText('VOTEX', CX, CY - 4); c.globalAlpha = 1;
+
+  // Five-colour band under the arc. Widths breathe (the thermometer), the
+  // order never changes and no colour ever appears alone.
+  const order = [T.azul, T.amarelo, T.verde, T.papel, T.vermelho];
+  const bw = R1 * 2 + 40, bx = CX - bw / 2, by = CY + 30, bh = 14;
+  const wts = order.map((_, i) => 1 + 0.45 * Math.sin(TAU * p + i * 1.3));
+  const sum = wts.reduce((a, b) => a + b, 0);
+  let x = bx;
+  order.forEach((col, i) => {
+    const w = bw * wts[i] / sum;
+    c.fillStyle = col; c.fillRect(x, by, w - 4, bh); x += w;
+  });
+};
+
+await document.fonts.load("900 132px Archivo");
+await document.fonts.ready;
+await window.renderAt(0);
+window.__ready = true;
+</script></body></html>

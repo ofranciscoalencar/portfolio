@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { IntellectualProperty } from "@/data/entertainment";
+import { ipTitle, type IntellectualProperty } from "@/data/entertainment";
 import type { Lang } from "@/lib/i18n";
 import {
   confidentialityLabel,
@@ -89,7 +89,8 @@ export function IPBrowser({
   const tint = active?.tint ?? { r: 255, g: 45, b: 26 };
   const tintGradient = `radial-gradient(ellipse at 30% 40%, rgba(${tint.r},${tint.g},${tint.b},0.18) 0%, rgba(${tint.r},${tint.g},${tint.b},0.06) 40%, transparent 75%), #0A0A0A`;
 
-  const isGated = active && active.confidentiality !== "public";
+  const isGated =
+    active && active.confidentiality !== "public" && !active.cta;
 
   // Request CTA points to Calendly so requests land in the calendar
   // queue rather than email; the project name rides as utm_campaign so
@@ -204,7 +205,7 @@ export function IPBrowser({
                         }`}
                         style={{ fontSize: "clamp(18px, 2vw, 26px)" }}
                       >
-                        {ip.title}
+                        {ipTitle(ip, lang)}
                       </span>
                       <span
                         className={`font-mono text-[10px] tracking-[0.08em] whitespace-nowrap transition-colors ${
@@ -226,7 +227,7 @@ export function IPBrowser({
           <aside
             key={active.slug}
             className="flex flex-col justify-end lg:justify-center animate-panel-in"
-            aria-label={active.title}
+            aria-label={ipTitle(active, lang)}
           >
             <div className="max-w-lg lg:ml-auto">
               <p className="font-mono text-[11px] tracking-[0.08em] text-accent">
@@ -245,7 +246,7 @@ export function IPBrowser({
                 className="mt-3 font-display font-medium leading-[1.05] tracking-[-0.015em] text-foreground"
                 style={{ fontSize: "clamp(22px, 3vw, 40px)" }}
               >
-                {active.title}
+                {ipTitle(active, lang)}
               </h2>
 
               {/* Logline — always shown */}

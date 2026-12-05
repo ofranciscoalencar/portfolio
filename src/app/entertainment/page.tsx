@@ -8,7 +8,7 @@ import { resolveLang } from "@/lib/i18n";
 export const metadata: Metadata = {
   title: "Entertainment",
   description:
-    "Original slate by Francisco Alencar. Feature, series, documentary, and podcast projects in development for streaming. Brazilian voice, international scope. Includes The Delivery, The Clinic, Fork in the Road, and BOLO Podcast.",
+    "Original slate by Francisco Alencar. Feature, series, documentary, and podcast projects in development for streaming. Brazilian voice, international scope. Includes The Delivery, Anticorruption, Fork in the Road, and BOLO Podcast.",
 };
 
 export default async function EntertainmentPage(

@@ -59,3 +59,6 @@ next-env.d.ts
 /CLAUDE.md
 /memory/
 /reports/
+
+# Motion sources are tracked; their renders are not.
+/motion/*/out/

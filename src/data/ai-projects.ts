@@ -15,8 +15,8 @@ export const aiProjects: IntellectualProperty[] = [
     title: "Prisma",
     format: "Web App. PWA.",
     genre: "Adtech · Pitch Intelligence · AI-Native Product",
-    // No client, agency, pilot or employer named. No public link: the app
-    // sits behind access control.
+    // No client, agency, pilot or employer named. The link opens the live
+    // app, which sits behind Cloudflare Access (login by e-mail code).
     logline: {
       en: "An AI-first platform for agency pitches and campaign creation. Prisma gathers the brief, the research and the data in one place, turns them into findings a strategist can defend, and lets the client ask questions live. Every claim carries a verifiable source: with no data, it says so. The AI works backstage; everything the client sees passes a named human approval.",
       pt: "Uma plataforma AI-first para pitch de agência e criação de campanha. O Prisma reúne o briefing, as pesquisas e os dados num só lugar, transforma tudo em conhecimento que o estrategista consegue defender e deixa o cliente perguntar ao vivo. Toda afirmação tem fonte verificável: sem dado, ele diz que não tem. A IA trabalha nos bastidores; tudo o que o cliente vê passa por uma aprovação humana com nome.",
@@ -24,8 +24,15 @@ export const aiProjects: IntellectualProperty[] = [
     year: "2026",
     status: "online",
     confidentiality: "request-gated",
-    // No footage of the product yet: violet tint.
+    // Animated 3D version of the Prisma symbol (adtech/prisma/app/public/
+    // marca/simbolo.png), drawn in code: source in motion/prisma-logo/.
+    videoPath: "/videos/ai/prisma.mp4",
+    // Fallback tint if the video fails to load.
     tint: { r: 140, g: 80, b: 220 },
+    cta: {
+      label: { en: "ACCESS", pt: "ACESSAR" },
+      href: "https://prisma-pitch.ai",
+    },
   },
   {
     slug: "compliance-zero",
@@ -109,8 +116,11 @@ export const aiProjects: IntellectualProperty[] = [
     year: "2026",
     status: "in development",
     confidentiality: "request-gated",
-    // Cool civic blue
-    tint: { r: 40, g: 110, b: 200 },
+    // Background from the VoteX visual system v0.1 (plenário, five-colour
+    // band, prototype wordmark): source in motion/votex-bg/.
+    videoPath: "/videos/ai/votex.mp4",
+    // VoteX azul, used if the video fails to load.
+    tint: { r: 29, g: 92, b: 204 },
   },
   {
     slug: "stand",

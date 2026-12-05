@@ -25,6 +25,9 @@ export type IPConfidentiality = "public" | "request-gated" | "nda-only";
 export type IntellectualProperty = {
   slug: string;
   title: string;
+  // Optional per-language title (e.g. Anticorruption / Anticorrupção).
+  // When set it wins over `title`; use ipTitle() to read it.
+  titleI18n?: { en: string; pt: string };
   format: string; // free-form e.g. "Feature Film. 90 min." or "Series"
   genre: string; // e.g. "Horror · Monster in the House"
   logline: { en: string; pt: string };
@@ -43,13 +46,17 @@ export type IntellectualProperty = {
   tint?: { r: number; g: number; b: number };
   // Optional external CTA (e.g. "Listen" → Spotify, "Watch" → Vimeo).
   // Renders as a button in the details panel after the synopsis.
-  // Independent of the gated CTA: a public IP with no gated CTA can still
-  // surface a primary external link via this field.
+  // When set, it replaces the gated request panel: the link is the action
+  // (pitch deck, live product), so a second "request" button would compete.
   cta?: {
     label: { en: string; pt: string };
     href: string;
   };
 };
+
+export function ipTitle(ip: IntellectualProperty, lang: "en" | "pt"): string {
+  return ip.titleI18n?.[lang] ?? ip.title;
+}
 
 export const ips: IntellectualProperty[] = [
   {
@@ -87,13 +94,17 @@ export const ips: IntellectualProperty[] = [
     tint: { r: 30, g: 180, b: 220 },
   },
   {
-    slug: "the-clinic",
-    title: "The Clinic",
+    // Formerly "The Clinic" / "A Clínica" (and briefly "Remissão"); title
+    // chosen by Champs on 2026-12-03. The reality show inside the story
+    // carries the same name.
+    slug: "anticorrupcao",
+    title: "Anticorruption",
+    titleI18n: { en: "Anticorruption", pt: "Anticorrupção" },
     format: "Series",
     genre: "Dramedy · Fool Triumphant",
     logline: {
-      en: "An executive accepts a reality-show role to dodge a corruption conviction. She is confined with seven other contestants trying to rehab their addiction to corruption and redeem themselves in society's eyes. But in this tragicomedy, the contestants discover that The Clinic is not just a TV hit. It's part of a much larger scheme of death, power, and an almost-perfect plan.",
-      pt: "Uma executiva aceita participar de um reality-show para evitar ser condenada por um esquema de corrupção. Ela é então confinada com outros sete participantes que buscam se reabilitar da adicção em corrupção e redimir-se perante a sociedade. Mas nesta tragicomédia, os participantes descobrirão que A Clínica não se trata apenas de um hit televisivo. É parte de um esquema muito maior que envolve morte, poder e um plano quase perfeito.",
+      en: "An executive accepts a reality-show role to dodge a corruption conviction. She is confined with seven other contestants trying to rehab their addiction to corruption and redeem themselves in society's eyes. But in this tragicomedy, the contestants discover that Anticorruption is not just a TV hit. It's part of a much larger scheme of death, power, and an almost-perfect plan.",
+      pt: "Uma executiva aceita participar de um reality-show para evitar ser condenada por um esquema de corrupção. Ela é então confinada com outros sete participantes que buscam se reabilitar da adicção em corrupção e redimir-se perante a sociedade. Mas nesta tragicomédia, os participantes descobrirão que Anticorrupção não se trata apenas de um hit televisivo. É parte de um esquema muito maior que envolve morte, poder e um plano quase perfeito.",
     },
     year: "2025",
     status: "in development",
@@ -101,6 +112,12 @@ export const ips: IntellectualProperty[] = [
     target: "Streaming",
     confidentiality: "nda-only",
     videoPath: "/videos/entertainment/the-clinic.mp4",
+    // Pitch deck hosted on its own Vercel project (anticorrupcao-deck),
+    // behind username and password, not indexed.
+    cta: {
+      label: { en: "VIEW PITCH DECK", pt: "VER PITCH DECK" },
+      href: "https://anticorrupcao.franciscoalencar.com",
+    },
     // Warm vermillion-ish (matches site accent) fallback for dramedy if video missing
     tint: { r: 220, g: 60, b: 40 },
   },
