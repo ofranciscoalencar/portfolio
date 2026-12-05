@@ -1,40 +1,29 @@
 /**
- * Shared Unbounded loader for the next/og image routes
- * (opengraph-image, icon, apple-icon).
+ * Unbounded for the next/og image routes (opengraph-image, icon,
+ * apple-icon), read from the repo instead of fetched from Google Fonts.
  *
- * Google's CSS2 endpoint returns one @font-face per unicode subset, ordered
- * Cyrillic first and basic Latin LAST. Naively taking the first `src: url(...)`
- * match yields a Cyrillic subset containing none of the Latin glyphs we
- * actually render — Satori then silently falls back per-character, producing
- * text with visibly mixed weights. Select the block covering U+0000-00FF.
+ * Why local: on 2026-12-05 Google Fonts began answering the build servers
+ * with WOFF2, which Satori cannot read ("Unsupported OpenType signature
+ * wOF2"), and every production build failed on /apple-icon. Earlier it had
+ * also returned per-script subsets whose first block was Cyrillic, which
+ * rendered mixed weights. A local TrueType file removes the network, the
+ * format and the subset from the build entirely.
  *
- * The URLs also rotate, so they cannot be hardcoded.
+ * Files: Unbounded v12 (SIL Open Font License), full TTF, in
+ * src/assets/fonts/.
  */
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
-const UA =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15";
+const FILES = {
+  400: "Unbounded-400.ttf",
+  700: "Unbounded-700.ttf",
+} as const;
 
 export async function loadUnbounded(
-  weight: 400 | 500 | 700
+  weight: keyof typeof FILES
 ): Promise<ArrayBuffer> {
-  const css = await fetch(
-    `https://fonts.googleapis.com/css2?family=Unbounded:wght@${weight}&display=swap`,
-    { headers: { "User-Agent": UA } }
-  ).then((r) => r.text());
-
-  const blocks = css.split("@font-face").filter((b) => b.includes("src:"));
-  const latin =
-    blocks.find((b) => /unicode-range:[^;]*U\+0000-00FF/i.test(b)) ??
-    blocks.at(-1);
-
-  if (!latin) {
-    throw new Error(`Unbounded ${weight}: no @font-face block in Google CSS`);
-  }
-
-  const match = latin.match(/src:\s*url\((.+?)\)\s*format/);
-  if (!match) {
-    throw new Error(`Unbounded ${weight}: no font URL in the Latin block`);
-  }
-
-  return fetch(match[1]).then((r) => r.arrayBuffer());
+  const file = path.join(process.cwd(), "src", "assets", "fonts", FILES[weight]);
+  const buf = await readFile(file);
+  return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
 }
