@@ -108,7 +108,10 @@ export const ips: IntellectualProperty[] = [
     },
     year: "2025",
     status: "in development",
-    collaborators: "Other Guyz · Delicatessen Filmes",
+    // Credits as in the pitch deck (only the creators), per Champs on
+    // 2026-12-05. The 2024 documents list more names; the chain of rights
+    // is still open in entertainment/memory/projects/remissao.md.
+    collaborators: "Francisco Alencar · Fernando Nobre",
     target: "Streaming",
     confidentiality: "nda-only",
     videoPath: "/videos/entertainment/the-clinic.mp4",
